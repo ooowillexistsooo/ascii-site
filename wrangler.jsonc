@@ -1,0 +1,13 @@
+{
+    "name": "ascii-rsvp",
+    "main": "api/rsvp.js",
+    "compatibility_date": "2026-12-01",
+    "assets": {
+        "directory": "./public",
+        "binding": "ASSETS"
+    },
+    "vars": {
+        "AIRTABLE_TABLE_NAME": "ascii RSVPs",
+        "AIRTABLE_BASE_ID": "FqY2WWzA73LPNM"
+    }
+}

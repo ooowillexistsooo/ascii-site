@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ascii</title>
+</head>
+<body>
+    <pre>+==========================+
+|                     _  _ |
+|   _ _   ___    ___ (_)(_)|
+| /'_` )/',__) /'___)| || ||
+|( (_| |\__, \( (___ | || ||
+|`\__,_)(____/`\____)(_)(_)|
++==========================+</pre>
+    <marquee direction="left">make a site with ascii art instead of images, get cool stuff!</marquee>
+    <form id="rsvp-form" action="api/rsvp" method="POST">
+        <input type="email" name="email" required placeholder="me@coolsite.com">
+        <button type="submit">rsvp!</button>
+    </form>
+    <script>
+        const form = document.getElementById("rsvp-form");
+
+        form.addEventListener("submit", async (e) => {
+            e.preventDefault();
+            const btn = form.querySelector("button");
+            btn.disabled = true;
+
+            const res = await fetch("/api/rsvp", {
+                method: "POST",
+                body: new FormData(form)
+            });
+            const data = await res.json()
+            if (res.ok) form.reset();
+            btn.disabled = false;
+        });
+    </script>
+</body>
+</html>
