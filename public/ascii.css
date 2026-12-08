@@ -1,0 +1,13 @@
+.background {
+    z-index: -1;
+}
+
+.box {
+    border: 1px dotted black;
+    padding: 6px;
+    width: 50%;
+}
+
+.container {
+    display: flex;
+}

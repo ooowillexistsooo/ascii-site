@@ -4,35 +4,102 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ascii</title>
+    <link rel="stylesheet" href="ascii.css">
 </head>
 <body>
-    <pre>+==========================+
+    <center><pre>+==========================+
 |                     _  _ |
 |   _ _   ___    ___ (_)(_)|
 | /'_` )/',__) /'___)| || ||
 |( (_| |\__, \( (___ | || ||
 |`\__,_)(____/`\____)(_)(_)|
-+==========================+</pre>
++==========================+</pre><p>by sylveon, readsack, and will!</p><center>
     <marquee direction="left">make a site with ascii art instead of images, get cool stuff!</marquee>
     <form id="rsvp-form" action="api/rsvp" method="POST">
         <input type="email" name="email" required placeholder="me@coolsite.com">
         <button type="submit">rsvp!</button>
     </form>
+    <p id="rsvp-status" role="status" aria-live="polite"></p>
+    <p>opening soon...</p>
+    <h3>faq</h3>
+    <div class="container">
+        <div class="box">
+            <p><strong>what is this?</strong></p>
+            <p>this is an ysws (you ship we ship)! what that means is that you make something and ship it to the world, and then we send you cool stuff!</p>
+            <pre>    _  _
+ __(_\/_)__
+|____||____|
+|    ||    |
+     |____||____|  ldb</pre>
+            <a href="https://asciiart.website/art/5640">credits</a>
+        </div>
+        <div class="box">
+            <p><strong>when will it be happening?</strong></p>
+            <p>this ysws is not "sponsored" yet (which means we dont have a hack club gappie to help run our event), so when we get a sponsor, the ysws will happen soon after!</p>
+            <pre>        _____
+     _.'_____`._
+   .'.-'  12 `-.`.
+  /,' 11      1 `.\
+ // 10      /   2 \\
+;;         /       ::
+|| 9  ----O      3 ||
+::                 ;;
+ \\ 8           4 //
+  \`. 7       5 ,'/
+   '.`-.__6__.-'.'
+    ((-._____.-))
+    _))       ((_
+   '--'SSt    '--'</pre>
+            <a href="https://asciiart.website/art/2862">credits</a>
+        </div>
+        <div class="box">
+            <p><strong>why is this called "ascii"?</strong></p>
+            <p>there is this thing called ascii art, and basically, it means that its art made with characters found with computer characters. like this!</p>
+            <pre> ,_     _
+|\\_,-~/
+        / _  _ |    ,--.
+        (  @  @ )   / ,-'
+        \  _T_/-._( (
+        /         `. \
+        |         _  \ |
+        \ \ ,  /      |
+        || |-_\__   /
+        ((_/`(____,-'
+        Erik Andersson 
+            </pre>
+            <a href="https://asciiart.website/art/6237">credits :)</a>
+            <p>so, in this ysws, you have to use ascii art instead of images! no images allowed.</p>
+        </div>
+    </div>
+    <br>
     <script>
         const form = document.getElementById("rsvp-form");
+        const status = document.getElementById("rsvp-status");
 
         form.addEventListener("submit", async (e) => {
             e.preventDefault();
             const btn = form.querySelector("button");
             btn.disabled = true;
+            status.textContent = "Adding your RSVP...";
 
-            const res = await fetch("/api/rsvp", {
-                method: "POST",
-                body: new FormData(form)
-            });
-            const data = await res.json()
-            if (res.ok) form.reset();
-            btn.disabled = false;
+            try {
+                const res = await fetch("/api/rsvp", {
+                    method: "POST",
+                    body: new FormData(form)
+                });
+                const data = await res.json();
+
+                if (!res.ok) {
+                    throw new Error(data.error || "Failed to add your RSVP. Please try again.");
+                }
+
+                form.reset();
+                status.textContent = data.message || "RSVP confirmed!";
+            } catch (error) {
+                status.textContent = error.message || "Could not reach the RSVP service. Please try again.";
+            } finally {
+                btn.disabled = false;
+            }
         });
     </script>
 </body>

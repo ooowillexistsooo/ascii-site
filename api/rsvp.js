@@ -1,6 +1,13 @@
+import { handleStaffAuth } from "./staff-auth.js";
+
 export default {
     async fetch(request, env) {
         const url = new URL(request.url);
+
+        const staffResponse = await handleStaffAuth(request, env);
+        if (staffResponse) {
+            return staffResponse;
+        }
 
         if (url.pathname === "/api/rsvp" && request.method === "POST") {
             try {
