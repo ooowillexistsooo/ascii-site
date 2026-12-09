@@ -15,11 +15,19 @@
 
 body {
     background-color: rgb(30, 30, 46);
-    color: rgb(205, 214, 244);
+    color: #cdd6f4;
     font-family: "Anonymous Pro", monospace;
 }
 
 a {
     color: #89dceb;
     text-decoration: wavy;
+}
+
+div.button {
+    border: 2px solid;
+    background-color: #6c7086;
+    color: #a6adc8;
+    cursor: pointer;
+    width: 350px;
 }
