@@ -1,13 +1,25 @@
+@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap');
 .background {
     z-index: -1;
 }
 
 .box {
-    border: 1px dotted black;
+    border: 1px dotted #b4befe;
     padding: 6px;
     width: 50%;
 }
 
 .container {
     display: flex;
+}
+
+body {
+    background-color: rgb(30, 30, 46);
+    color: rgb(205, 214, 244);
+    font-family: "Anonymous Pro", monospace;
+}
+
+a {
+    color: #89dceb;
+    text-decoration: wavy;
 }
