@@ -8,6 +8,6 @@
     },
     "vars": {
         "AIRTABLE_TABLE_NAME": "ascii RSVPs",
-        "AIRTABLE_BASE_ID": "FqY2WWzA73LPNM"
+        "AIRTABLE_BASE_ID": "app-FqY2WWzA73LPNM"
     }
 }
