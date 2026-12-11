@@ -1,0 +1,1 @@
+document.getElementById("staff").addEventListener("click", () => alert("this doesn't exist yet... im sorry.."));
