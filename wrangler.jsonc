@@ -7,7 +7,7 @@
         "binding": "ASSETS"
     },
     "vars": {
-        "AIRTABLE_TABLE_NAME": "ascii RSVPs",
+        "AIRTABLE_TABLE_NAME": "tblAdsDMepTqWYiSZ",
         "AIRTABLE_BASE_ID": "appFqY2WWzA73LPNM"
     }
 }
