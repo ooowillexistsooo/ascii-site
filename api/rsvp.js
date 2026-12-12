@@ -1,9 +1,18 @@
 import { saveRsvp } from "./rsvp-service.js";
+import { handleAdminRequest, handleAuthRequest } from "./auth.js";
 import { handleSlackRequest } from "./slack.js";
 
 export default {
     async fetch(request, env) {
         const url = new URL(request.url);
+
+        if (url.pathname === "/admin" || url.pathname === "/admin.html") {
+            return handleAdminRequest(request, env);
+        }
+
+        if (url.pathname.startsWith("/api/auth/")) {
+            return handleAuthRequest(request, env);
+        }
 
         if (url.pathname === "/api/rsvp" && request.method === "POST") {
             try {
