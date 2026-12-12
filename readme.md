@@ -25,3 +25,5 @@ legit just this rn
 thanks for reviewing a silly ship of mine
 <br>
 made for hack club phantom, by will
+<br>
+is it really made for phantom bcs its made for ascii too..? idk im just rambling atp
