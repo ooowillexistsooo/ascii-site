@@ -10,13 +10,23 @@
     <nav class="navbar">
         <p><strong>the ascii editor</strong></p>
         <a href="../index.html">go back home</a>
-        <button class="how">how to use?</button>
+        <button id="open-btn" class="how">how to use?</button>
         <p class="warn">note: this is still in active development! it may be buggy.</p>
     </nav>
     <div class="main"></div>
     <footer>
         <p>v0.1 :)</p>
         <a href="https://hackclub.com">hack club</a>
+        <p>ascii - make sites with character(s)</p>
     </footer>
+    <dialog id="how-modal">
+        <h2>how do i use this?</h2>
+        <p>this is a tool for ascii art creation. you can make art from characters, or use some premade ones, and then export them as text or a png image.</p>
+        <p><i>note: for ascii, please don't export as an image.</i></p>
+        <h2>where do you get the premade ascii?</h2>
+        <p>it is made by us, or credited under it.</p>
+        <button id="how-close">close</button>
+    </dialog>
+    <script src="modal.js"></script>
 </body>
 </html>
