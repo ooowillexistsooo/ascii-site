@@ -1,0 +1,58 @@
+@import url('https://fonts.googleapis.com/css2?family=Anonymous+Pro:ital,wght@0,400;0,700;1,400;1,700&display=swap');
+body {
+    background-color: #11111b;
+    color: #cdd6f4;
+    font-family: "Anonymous Pro", monospace;
+}
+
+.navbar {
+    background-color: #313244;
+    padding-left: 4px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+a {
+    text-decoration: wavy underline 2px;
+    color: #89dceb;
+    font-family: "Anonymous Pro", monospace;
+    line-height: 1.2;
+}
+
+button.how {
+    border: none;
+    background-color: #313244;
+    text-decoration: wavy underline 2px;
+    color: #89dceb;
+    font-family: "Anonymous Pro", monospace;
+    font-size: 16px;
+    cursor: pointer;
+    line-height: 1.2;
+}
+
+.warn {
+    border: #fab387 solid 2px;
+    background-color: #f9e2af;
+    color: #313244;
+    width: 300px;
+    padding: 2px;
+}
+
+.navbar p,
+footer p {
+    margin: 8px 0;
+}
+
+div.main {
+    background-color: #181825;
+    min-height: 100px;
+}
+
+footer {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 0 4px;
+    background-color: #313244;
+}

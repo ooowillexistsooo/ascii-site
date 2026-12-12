@@ -21,7 +21,7 @@ body {
 
 a {
     color: #89dceb;
-    text-decoration: wavy;
+    text-decoration: wavy underline 2px;
 }
 
 div.button {
@@ -51,13 +51,6 @@ button.rsvp {
     background-color: #313244;
     border: #b4befe solid 3px;
     color: #B4BEFE;
-}
-
-a.staff-login {
-    display: inline-block;
-    padding: 3px 7px;
-    border-radius: 3px;
-    text-decoration: none;
 }
 
 .warning {
