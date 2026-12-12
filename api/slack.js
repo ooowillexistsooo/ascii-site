@@ -1,5 +1,3 @@
-import { saveRsvp } from "./rsvp-service.js";
-
 const signatureToleranceSeconds = 300;
 
 function jsonResponse(body, status = 200) {
@@ -94,133 +92,56 @@ async function slackApi(method, token, body) {
     return true;
 }
 
-function rsvpUnfurl() {
-    return {
-        blocks: [
-            {
-                type: "section",
-                text: {
-                    type: "mrkdwn",
-                    text: "Want to hear when ascii opens? RSVP below."
-                }
-            },
-            {
-                type: "actions",
-                elements: [
-                    {
-                        type: "button",
-                        action_id: "ascii_rsvp",
-                        text: { type: "plain_text", text: "RSVP" },
-                        value: "rsvp"
-                    }
-                ]
-            }
-        ]
-    };
-}
+function helperReply(message) {
+    const text = message.toLowerCase();
 
-async function handleLinkShared(payload, request, env) {
-    if (!env.SLACK_BOT_TOKEN) {
-        console.error("Slack bot token is not configured.");
-        return jsonResponse({ error: "Slack integration is not configured." }, 500);
+    if (/\b(when|opening|opens|launch|sponsor|sponsorship)\b/.test(text)) {
+        return "ascii is waiting for a Hack Club sponsor; the YSWS is planned to happen soon after one is found. RSVP at <https://ascii.willexists.space/|the site> for updates.";
     }
 
-    const siteUrl = new URL(request.url);
-    const links = (payload.event.links || []).filter(link => {
-        try {
-            const linkedUrl = new URL(link.url);
-            return linkedUrl.protocol === "https:" && linkedUrl.host === siteUrl.host;
-        } catch {
-            return false;
-        }
-    });
+    if (/\b(rule|rules|image|images|picture|pictures|photo|photos|ascii art)\b/.test(text)) {
+        return "The project must use ASCII art made from text characters instead of images. See <https://ascii.willexists.space/docs.html|the docs>.";
+    }
 
-    if (links.length === 0) {
+    if (/\b(rsvp|sign up|signup|updates)\b/.test(text)) {
+        return "You can RSVP with your email at <https://ascii.willexists.space/|ascii.willexists.space>.";
+    }
+
+    if (/\b(what|ascii|ysws|project|how)\b/.test(text)) {
+        return "ascii is a Hack Club YSWS: make and ship a website using ASCII art instead of images to get cool stuff. Read <https://ascii.willexists.space/docs.html|the docs>.";
+    }
+
+    return "I'm the ascii helper. Ask me about the project, when it opens, the ASCII-art rules, or RSVPs. More info: <https://ascii.willexists.space/docs.html|docs>.";
+}
+
+async function handleMessageEvent(event, env) {
+    if (!env.SLACK_HELPER_CHANNEL_ID) {
+        console.error("Slack helper channel ID is not configured.");
+        return jsonResponse({ error: "Slack helper channel is not configured." }, 500);
+    }
+
+    if (event.channel !== env.SLACK_HELPER_CHANNEL_ID ||
+        event.subtype ||
+        event.bot_id ||
+        !event.user ||
+        typeof event.text !== "string" ||
+        !event.text.trim()) {
         return responseText("");
     }
 
-    const unfurls = Object.fromEntries(links.map(link => [link.url, rsvpUnfurl()]));
-    const ok = await slackApi("chat.unfurl", env.SLACK_BOT_TOKEN, {
-        channel: payload.event.channel,
-        ts: payload.event.message_ts,
-        unfurls
+    if (!env.SLACK_BOT_TOKEN) {
+        console.error("Slack bot token is not configured.");
+        return jsonResponse({ error: "Slack helper is not configured." }, 500);
+    }
+
+    const ok = await slackApi("chat.postMessage", env.SLACK_BOT_TOKEN, {
+        channel: event.channel,
+        thread_ts: event.thread_ts || event.ts,
+        text: helperReply(event.text),
+        mrkdwn: true,
+        reply_broadcast: false
     });
     return responseText("", ok ? 200 : 502);
-}
-
-function rsvpModal() {
-    return {
-        type: "modal",
-        callback_id: "ascii_rsvp_submission",
-        title: { type: "plain_text", text: "RSVP" },
-        submit: { type: "plain_text", text: "RSVP" },
-        close: { type: "plain_text", text: "Cancel" },
-        blocks: [
-            {
-                type: "input",
-                block_id: "email_block",
-                label: { type: "plain_text", text: "Email address" },
-                element: {
-                    type: "email_text_input",
-                    action_id: "email",
-                    placeholder: { type: "plain_text", text: "me@coolsite.com" }
-                }
-            }
-        ]
-    };
-}
-
-async function handleInteraction(payload, env) {
-    if (payload.type === "block_actions" &&
-        payload.actions?.some(action => action.action_id === "ascii_rsvp")) {
-        if (!env.SLACK_BOT_TOKEN) {
-            console.error("Slack bot token is not configured.");
-            return jsonResponse({ error: "Slack integration is not configured." }, 500);
-        }
-
-        const ok = await slackApi("views.open", env.SLACK_BOT_TOKEN, {
-            trigger_id: payload.trigger_id,
-            view: rsvpModal()
-        });
-        return responseText("", ok ? 200 : 502);
-    }
-
-    if (payload.type === "view_submission" && payload.view?.callback_id === "ascii_rsvp_submission") {
-        const email = payload.view.state?.values?.email_block?.email?.value;
-        try {
-            const result = await saveRsvp(email, env);
-            if (result.status !== 200) {
-                return jsonResponse({
-                    response_action: "errors",
-                    errors: { email_block: result.body.error }
-                });
-            }
-
-            return jsonResponse({
-                response_action: "update",
-                view: {
-                    type: "modal",
-                    callback_id: "ascii_rsvp_success",
-                    title: { type: "plain_text", text: "RSVP" },
-                    close: { type: "plain_text", text: "Close" },
-                    blocks: [
-                        {
-                            type: "section",
-                            text: { type: "mrkdwn", text: result.body.message }
-                        }
-                    ]
-                }
-            });
-        } catch (err) {
-            console.error("Slack RSVP submission failed:", err);
-            return jsonResponse({
-                response_action: "errors",
-                errors: { email_block: "Could not save your RSVP. Please try again." }
-            });
-        }
-    }
-
-    return responseText("");
 }
 
 export async function handleSlackRequest(request, env) {
@@ -233,19 +154,16 @@ export async function handleSlackRequest(request, env) {
         return parsed.response;
     }
 
-    if (new URL(request.url).pathname === "/api/slack/events") {
-        if (parsed.payload.type === "url_verification") {
-            return jsonResponse({ challenge: parsed.payload.challenge });
-        }
-        if (parsed.payload.event?.type === "link_shared") {
-            return handleLinkShared(parsed.payload, request, env);
-        }
-        return responseText("");
+    if (new URL(request.url).pathname !== "/api/slack/events") {
+        return jsonResponse({ error: "Not found." }, 404);
     }
 
-    if (new URL(request.url).pathname === "/api/slack/interactions") {
-        return handleInteraction(parsed.payload, env);
+    if (parsed.payload.type === "url_verification") {
+        return jsonResponse({ challenge: parsed.payload.challenge });
+    }
+    if (parsed.payload.event?.type === "message") {
+        return handleMessageEvent(parsed.payload.event, env);
     }
 
-    return jsonResponse({ error: "Not found." }, 404);
+    return responseText("");
 }

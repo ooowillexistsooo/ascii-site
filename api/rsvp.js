@@ -25,7 +25,7 @@ export default {
             }
         }
 
-        if (url.pathname.startsWith("/api/slack/")) {
+        if (url.pathname === "/api/slack/events") {
             return handleSlackRequest(request, env);
         }
 

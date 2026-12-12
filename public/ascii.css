@@ -60,3 +60,19 @@ a.staff-login {
     border-radius: 3px;
     text-decoration: none;
 }
+
+.warning {
+    border: #fab387 solid 2px;
+    background-color: #f9e2af;
+    color: #313244;
+    width: 700px
+}
+
+pre.warn {
+    padding-right: 3px;
+}
+
+a.warn {
+    color: #6c7086;
+    
+}
