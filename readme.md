@@ -1,7 +1,7 @@
 # ascii
 this is the site for the #ascii ysws! <br>
 Note: this does not include the platform. this is only a site that has rsvps on it!
-![cool picture of the site!](image.png)
+![site :)](image.png)
 
 ## features included in this ship
 a few features were added, mainly being
@@ -9,6 +9,7 @@ a few features were added, mainly being
 - a faq
 - cool ascii art :thumbup:
 - a base for a staff sign in thing
+- ascii editor
 
 ## where is it hosted?
 it is running on a cloudflare worker of mine, (therefore wrangler.jsonc), but it is going to be changed to an orchard instance soon.
