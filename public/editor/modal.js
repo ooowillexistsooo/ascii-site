@@ -10,7 +10,7 @@ closeBtn.addEventListener('click', () => {
     modal.close();
 });
 
-modal.addEventListener('click', () => {
+modal.addEventListener('click', (event) => {
     if (event.target === modal) {
         modal.close();
     }

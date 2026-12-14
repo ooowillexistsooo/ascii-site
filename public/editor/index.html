@@ -11,9 +11,72 @@
         <p><strong>the ascii editor</strong></p>
         <a href="../index.html">go back home</a>
         <button id="open-btn" class="how">how to use?</button>
-        <p class="warn">note: this is still in active development! it may be buggy.</p>
     </nav>
-    <div class="main"></div>
+    <main class="main">
+        <section id="canvas-setup" class="setup-screen" aria-labelledby="setup-title">
+            <h1 id="setup-title">set up your canvas</h1>
+            <p>choose how many character cells wide and tall you want your canvas to be.</p>
+            <form id="size-form">
+                <div class="size-fields">
+                    <label for="canvas-width">width (columns)
+                        <input id="canvas-width" name="width" type="number" min="1" max="80" value="40" required>
+                    </label>
+                    <label for="canvas-height">height (rows)
+                        <input id="canvas-height" name="height" type="number" min="1" max="40" value="20" required>
+                    </label>
+                </div>
+                <button class="primary-button" type="submit">create canvas</button>
+            </form>
+        </section>
+        <section id="editor" class="editor" aria-label="ASCII art editor" hidden>
+            <div class="editor-toolbar">
+                <strong>canvas <span id="canvas-size" class="grid-size"></span></strong>
+                <span id="cursor-position">line 1, column 1</span>
+            </div>
+            <div class="editor-workbench">
+                <aside class="tool-panel" aria-label="Drawing tools">
+                    <h2>tools</h2>
+                    <div class="tool-palette" role="toolbar" aria-label="Drawing tools">
+                        <button class="tool-button is-active" type="button" data-tool="text" aria-pressed="true" title="Type into cells">text</button>
+                        <button class="tool-button" type="button" data-tool="pencil" aria-pressed="false" title="Draw with the selected character">pencil</button>
+                        <button class="tool-button" type="button" data-tool="eraser" aria-pressed="false" title="Erase cells">eraser</button>
+                        <button class="tool-button" type="button" data-tool="fill" aria-pressed="false" title="Fill connected cells">fill</button>
+                        <button class="tool-button" type="button" data-tool="line" aria-pressed="false" title="Draw a line by dragging">line</button>
+                        <button class="tool-button" type="button" data-tool="rectangle" aria-pressed="false" title="Draw a rectangle by dragging">rectangle</button>
+                    </div>
+                    <label class="brush-setting" for="brush-character">brush character
+                        <input id="brush-character" type="text" maxlength="1" value="#" aria-label="Brush character">
+                    </label>
+                    <div class="character-palette" aria-label="Quick brush characters">
+                        <button type="button" data-character="#" aria-label="Use # as brush" aria-pressed="true">#</button>
+                        <button type="button" data-character="@" aria-label="Use @ as brush" aria-pressed="false">@</button>
+                        <button type="button" data-character="*" aria-label="Use * as brush" aria-pressed="false">*</button>
+                        <button type="button" data-character="+" aria-label="Use + as brush" aria-pressed="false">+</button>
+                        <button type="button" data-character="." aria-label="Use . as brush" aria-pressed="false">.</button>
+                    </div>
+                    <p class="tool-hint">Choose a tool, then click or drag on the canvas. In text mode, type directly into cells.</p>
+                    <details class="art-library">
+                        <summary>art library</summary>
+                        <p>Insert a design at the current cursor position. Existing characters may be replaced.</p>
+                        <div id="art-library-items"></div>
+                    </details>
+                </aside>
+                <div class="grid-scroll">
+                    <div id="canvas" class="character-grid" aria-label="ASCII art canvas"></div>
+                </div>
+            </div>
+            <div class="editor-actions">
+                <div class="editor-buttons">
+                    <button id="copy-btn" type="button">copy text</button>
+                    <button id="download-btn" type="button">download .txt</button>
+                    <button id="clear-btn" type="button">clear</button>
+                    <button id="change-size-btn" type="button">change size</button>
+                </div>
+                <span id="editor-stats">0 characters · 1 line</span>
+            </div>
+            <p id="editor-message" role="status" aria-live="polite"></p>
+        </section>
+    </main>
     <footer>
         <p>v0.1 :)</p>
         <a href="https://hackclub.com">hack club</a>
@@ -21,12 +84,11 @@
     </footer>
     <dialog id="how-modal">
         <h2>how do i use this?</h2>
-        <p>this is a tool for ascii art creation. you can make art from characters, or use some premade ones, and then export them as text or a png image.</p>
-        <p><i>note: for ascii, please don't export as an image.</i></p>
-        <h2>where do you get the premade ascii?</h2>
-        <p>it is made by us, or credited under it.</p>
+        <p>first choose the number of columns and rows for your canvas. in text mode, type one character into a cell; typing moves to the next cell. use the arrow keys to move around, enter to move down, or paste multiline text into the grid.</p>
+        <p>use the pencil, eraser, fill, line, and rectangle tools to draw with the selected brush character. right-click or right-drag anywhere on the canvas to erase. add designs from the art library at the current cursor position. copy or download your art as a text file when you are done.</p>
         <button id="how-close">close</button>
     </dialog>
     <script src="modal.js"></script>
+    <script src="editor.js"></script>
 </body>
 </html>
